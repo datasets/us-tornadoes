@@ -1,0 +1,290 @@
+{
+  "name": "us-tornadoes",
+  "title": "US Tornadoes since 1950: Every Tornado and Yearly Counts",
+  "description": "Every tornado recorded in the United States from 1950 to 2025, about 73,500, with date, state, rating, deaths, injuries and track, and yearly counts. Reported tornadoes have nearly tripled since the 1950s, mostly because far more are now spotted, but strong tornadoes (rated EF3 or higher) are about half as common as in the 1970s. The US went 12 years without an EF5, from Moore, Oklahoma, in May 2013 to Enderlin, North Dakota, in June 2025. From NOAA's Storm Prediction Center.",
+  "status": "structured",
+  "version": "2026.12.0",
+  "keywords": [
+    "tornadoes",
+    "US tornadoes",
+    "tornado database",
+    "EF scale",
+    "Fujita scale",
+    "EF5",
+    "severe weather",
+    "tornado deaths",
+    "Storm Prediction Center",
+    "NOAA",
+    "Tornado Alley"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Work of the US federal government (NOAA National Weather Service Storm Prediction Center): public domain in the United States.",
+      "path": "https://www.weather.gov/disclaimer"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NOAA NWS Storm Prediction Center, Severe Weather Database: actual tornadoes 1950-2025 (one row per tornado)",
+      "path": "https://www.spc.noaa.gov/wcm/data/1950-2025_actual_tornadoes.csv",
+      "version": "retrieved 2026-12-19, sha256 2b2679ead1920ab96eaa390baeb41aeeaeef49d067f613dfcc5e233403b82d76"
+    },
+    {
+      "title": "SPC Tornado, Hail and Wind Database Format Specification",
+      "path": "https://www.spc.noaa.gov/wcm/data/SPC_severe_database_description.pdf"
+    },
+    {
+      "title": "SPC Severe Weather Database files (landing page)",
+      "path": "https://www.spc.noaa.gov/wcm/"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-19"
+  },
+  "resources": [
+    {
+      "name": "annual",
+      "path": "data/annual.csv",
+      "title": "Tornadoes, strong and violent tornadoes, deaths and injuries, one row per year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "tornadoes",
+            "type": "integer",
+            "description": "Tornadoes reported."
+          },
+          {
+            "name": "strong_ef3_plus",
+            "type": "integer",
+            "description": "Tornadoes rated (E)F3 or stronger."
+          },
+          {
+            "name": "violent_ef4_plus",
+            "type": "integer",
+            "description": "Tornadoes rated (E)F4 or (E)F5."
+          },
+          {
+            "name": "ef5",
+            "type": "integer",
+            "description": "Tornadoes rated (E)F5."
+          },
+          {
+            "name": "unrated",
+            "type": "integer",
+            "description": "Tornadoes with no rating (EF-Unknown)."
+          },
+          {
+            "name": "deaths",
+            "type": "integer",
+            "description": "People killed by tornadoes."
+          },
+          {
+            "name": "injuries",
+            "type": "integer",
+            "description": "People injured by tornadoes."
+          }
+        ]
+      }
+    },
+    {
+      "name": "tornadoes",
+      "path": "data/tornadoes.csv",
+      "title": "Every recorded US tornado, one row per tornado",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "id"
+        ],
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "description": "Row number in this file (tornadoes sorted by date and time)."
+          },
+          {
+            "name": "spc_number",
+            "type": "string",
+            "description": "SPC's tornado number within the year (om). Not unique: three pairs of tornadoes share a number."
+          },
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Date of touchdown."
+          },
+          {
+            "name": "time",
+            "type": "string",
+            "description": "Time of touchdown, HH:MM:SS, in the time zone given."
+          },
+          {
+            "name": "time_zone",
+            "type": "string",
+            "description": "CST for almost all rows (SPC converts times to Central Standard Time); GMT for one; unknown where SPC's code is unknown or undocumented.",
+            "constraints": {
+              "enum": [
+                "CST",
+                "GMT",
+                "unknown"
+              ]
+            }
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State of touchdown, two-letter postal code (PR = Puerto Rico, VI = Virgin Islands)."
+          },
+          {
+            "name": "scale",
+            "type": "string",
+            "description": "Rating scale in use: F (Fujita) before February 2007, EF (Enhanced Fujita) from then.",
+            "constraints": {
+              "enum": [
+                "F",
+                "EF"
+              ]
+            }
+          },
+          {
+            "name": "rating",
+            "type": "integer",
+            "description": "(E)F rating, 0 (weakest) to 5; blank where unrated (EF-Unknown, common since 2016)."
+          },
+          {
+            "name": "rating_estimated",
+            "type": "boolean",
+            "description": "True where SPC later estimated a rating for a tornado first recorded as unrated (1950-1982)."
+          },
+          {
+            "name": "deaths",
+            "type": "integer",
+            "description": "People killed."
+          },
+          {
+            "name": "injuries",
+            "type": "integer",
+            "description": "People injured."
+          },
+          {
+            "name": "start_lat",
+            "type": "number",
+            "description": "Touchdown latitude, decimal degrees."
+          },
+          {
+            "name": "start_lon",
+            "type": "number",
+            "description": "Touchdown longitude, decimal degrees."
+          },
+          {
+            "name": "end_lat",
+            "type": "number",
+            "description": "Lift-off latitude, decimal degrees; blank where not recorded."
+          },
+          {
+            "name": "end_lon",
+            "type": "number",
+            "description": "Lift-off longitude, decimal degrees; blank where not recorded."
+          },
+          {
+            "name": "length_miles",
+            "type": "number",
+            "description": "Track length, miles."
+          },
+          {
+            "name": "width_yards",
+            "type": "integer",
+            "description": "Track width, yards."
+          },
+          {
+            "name": "states_crossed",
+            "type": "integer",
+            "description": "Number of states the tornado crossed (1-3)."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "strong-tornadoes",
+      "title": "Strong tornadoes (EF3 and above) are about half as common as in the 1970s",
+      "description": "US tornadoes rated (E)F3 or stronger each year, 1950-2025. Total reported tornadoes nearly tripled over the same period, mostly because of better detection.",
+      "resources": [
+        "annual"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.strong_ef3_plus)",
+            "as": "strong"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#7c2d12"
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                1949,
+                2026
+              ]
+            },
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 8
+            }
+          },
+          "y": {
+            "field": "strong",
+            "type": "quantitative",
+            "axis": {
+              "title": "Tornadoes rated EF3 or stronger"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "yr",
+              "type": "quantitative",
+              "format": "d",
+              "title": "Year"
+            },
+            {
+              "field": "strong",
+              "type": "quantitative",
+              "title": "EF3+ tornadoes"
+            },
+            {
+              "field": "tornadoes",
+              "type": "quantitative",
+              "title": "All tornadoes"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
