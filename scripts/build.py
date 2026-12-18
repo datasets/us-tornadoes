@@ -35,7 +35,7 @@ def main():
         rating = "" if mag < 0 else str(mag)
         rows.append([i, r["om"], r["date"], r["time"], TZ.get(r["tz"], "unknown"), r["st"], scale, rating, r["fc"] == "1",
                      int(r["fat"]), int(r["inj"]), coord(r["slat"]), coord(r["slon"]), coord(r["elat"]), coord(r["elon"]),
-                     r["len"], r["wid"], int(r["ns"])])
+                     f"{float(r['len']):g}", r["wid"], int(r["ns"])])
         y = years[int(r["yr"])]
         y[0] += 1
         y[1] += mag >= 3
