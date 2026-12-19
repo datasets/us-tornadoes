@@ -1,7 +1,7 @@
 {
   "name": "us-tornadoes",
   "title": "US Tornadoes since 1950: Every Tornado and Yearly Counts",
-  "description": "Every tornado recorded in the United States from 1950 to 2025, about 73,500, with date, state, rating, deaths, injuries and track, and yearly counts. Reported tornadoes have nearly tripled since the 1950s, mostly because far more are now spotted, and half as many are rated strong (EF3 or higher) as in the 1970s, partly because rating practice has changed. The US went 12 years without an EF5, from Moore, Oklahoma, in May 2013 to Enderlin, North Dakota, in June 2025. From NOAA's Storm Prediction Center.",
+  "description": "Reported US tornadoes have nearly tripled since the 1950s, mostly because far more are now spotted, while half as many are rated strong (EF3 or higher) as in the 1970s, partly because rating practice has changed; the US went 12 years without an EF5, from Moore, Oklahoma, in May 2013 to Enderlin, North Dakota, in June 2025. Every tornado recorded in the United States from 1950 to 2025, about 73,500, with date, state, rating, deaths, injuries and track, and yearly counts, from NOAA's Storm Prediction Center.",
   "status": "structured",
   "version": "2026.12.0",
   "keywords": [
@@ -240,7 +240,7 @@
         ],
         "mark": {
           "type": "bar",
-          "color": "#7c2d12"
+          "color": "#111827"
         },
         "encoding": {
           "x": {
